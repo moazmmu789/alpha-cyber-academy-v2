@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Advanced Security: Content Security Policy (CSP) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:;">
+<!-- PWA Manifest -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Alpha Library","short_name":"Alpha","start_url":".","display":"standalone","background_color":"#050b14","theme_color":"#00f2fe"}'>
+<title>Alpha Ethical Hacking Library — مكتبة الاختراق الأخلاقي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: { colors: {
+    cyber: { bg:'#050b14', card:'#0a1628', border:'#1e3a8a', cyan:'#00f2fe', emerald:'#10b981' }
+  }}}
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@300;400;600;800&family=Cairo:wght@400;600;800&display=swap');
+body { font-family:'Cairo','Inter',sans-serif; transition:background-color .3s; }
+html[dir="ltr"] body { font-family:'Inter',sans-serif; }
+code, pre, .font-mono { font-family:'JetBrains Mono',monospace; }
+.cyber-glow { box-shadow:0 0 20px rgba(0,242,254,.15); }
+.glow-text { text-shadow:0 0 10px rgba(0,242,254,.5); }
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:#050b14; }
+::-webkit-scrollbar-thumb { background:#1e3a8a; border-radius:3px; }
+body.focus-mode { background:#000 !important; }
+body.focus-mode header, body.focus-mode footer { opacity:.2; transition:opacity .3s; }
+body.focus-mode header:hover, body.focus-mode footer:hover { opacity:1; }
+body.focus-mode .bg-cyber-card { background:#050a12 !important; }
+body.focus-mode .cyber-glow { box-shadow:none; }
+body.focus-mode .reading-content { color:#eaf1fa !important; line-height:2 !important; font-size:1.06rem !important; }
+body.focus-mode .reading-content p, body.focus-mode .reading-content li { text-shadow:0 0 8px rgba(180,220,255,.2); }
+.toc-link { display:block; padding:.45rem .65rem; border-radius:.4rem; font-size:.8rem; color:#94a3b8; transition:.15s; }
+.toc-link:hover { background:rgba(30,58,138,.35); color:#e2e8f0; }
+.toc-link.active { background:rgba(0,242,254,.12); color:#00f2fe; border-right:3px solid #00f2fe; }
+html[dir="ltr"] .toc-link.active { border-right:none; border-left:3px solid #00f2fe; }
+.view-section.hidden { display:none !important; }
+
+/* ===== DEEP-DIVE SYSTEM ===== */
+.deep-toggle {
+  display:inline-flex; align-items:center; gap:.5rem;
+  margin-top:1.25rem; padding:.6rem 1rem;
+  font-size:.8rem; font-weight:700; font-family:'Cairo','Inter',sans-serif;
+  border-radius:.75rem; cursor:pointer;
+  background:linear-gradient(90deg, rgba(0,242,254,.15), rgba(16,185,129,.15));
+  color:#00f2fe; border:1px solid rgba(0,242,254,.4);
+  transition:all .2s;
+}
+.deep-toggle:hover { background:linear-gradient(90deg, rgba(0,242,254,.25), rgba(16,185,129,.25)); transform:translateY(-1px); }
+.deep-toggle.open { background:rgba(16,185,129,.2); color:#10b981; border-color:rgba(16,185,129,.5); }
+.deep-toggle i { transition:transform .2s; }
+.deep-toggle.open i { transform:rotate(180deg); }
+
+.deep-content {
+  margin-top:1.25rem; padding:1.5rem 1.75rem;
+  background:linear-gradient(180deg, rgba(0,242,254,.03), rgba(16,185,129,.02));
+  border:1px solid rgba(0,242,254,.2);
+  border-inline-start:4px solid #00f2fe;
+  border-radius:1rem;
+  line-height:1.95;
+  font-size:.95rem;
+  color:#dbeafe;
+}
+.deep-content.hidden { display:none !important; }
+.deep-content h3 { font-size:1.15rem; font-weight:800; color:#00f2fe; margin:1.75rem 0 .85rem; padding-bottom:.35rem; border-bottom:1px dashed rgba(0,242,254,.25); }
+.deep-content h3:first-child { margin-top:0; }
+.deep-content h4 { font-size:1rem; font-weight:700; color:#10b981; margin:1.25rem 0 .5rem; }
+.deep-content p { margin:.75rem 0; }
+.deep-content ul, .deep-content ol { margin:.75rem 0 .75rem 1.5rem; }
+.deep-content ul { list-style:disc; }
+.deep-content ol { list-style:decimal; }
+.deep-content li { margin:.45rem 0; }
+.deep-content strong { color:#eaf1fa; font-weight:700; }
+.deep-content em { color:#fbbf24; font-style:italic; }
+.deep-content code { background:rgba(0,242,254,.1); color:#00f2fe; padding:.15rem .4rem; border-radius:.3rem; font-size:.85em; direction:ltr; display:inline-block; }
+.deep-content pre { background:#020610; color:#a5f3fc; padding:1rem 1.15rem; border-radius:.65rem; border:1px solid rgba(0,242,254,.2); margin:.9rem 0; overflow-x:auto; font-size:.82rem; line-height:1.65; direction:ltr; text-align:left; }
+.deep-content table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.88rem; }
+.deep-content th { background:rgba(0,242,254,.1); color:#00f2fe; padding:.55rem .7rem; text-align:start; border:1px solid rgba(0,242,254,.2); }
+.deep-content td { padding:.55rem .7rem; border:1px solid rgba(30,58,138,.3); }
+.deep-content blockquote { border-inline-start:3px solid #10b981; padding:.6rem 1rem; margin:1rem 0; background:rgba(16,185,129,.05); color:#a7f3d0; font-style:italic; border-radius:.4rem; }
+</style>
+</head>
+<body class="bg-cyber-bg text-slate-100 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+
+<header class="bg-cyber-card border-b border-blue-900/50 sticky top-0 z-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center space-x-3 rtl:space-x-reverse flex-wrap gap-y-2">
+    <div class="flex space-x-1.5 rtl:space-x-reverse">
+      <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+      <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+      <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+    </div>
+    <div class="flex items-center space-x-2 rtl:space-x-reverse bg-slate-900/80 px-3 py-1.5 rounded-lg border border-blue-900/40 text-xs font-mono text-cyan-400">
+      <i class="fa-solid fa-book-open-reader text-emerald-400"></i>
+      <span class="truncate max-w-[120px] sm:max-w-xs">root@kali:~# alpha-library --deep</span>
+    </div>
+    <!-- Instagram Link with Text -->
+    <a href="https://instagram.com/moaz_.3mk" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 rtl:space-x-reverse bg-gradient-to-r from-pink-500/20 to-purple-500/20 hover:from-pink-500/30 hover:to-purple-500/30 border border-pink-500/30 px-3 py-1.5 rounded-lg text-xs font-mono text-pink-400 transition-all">
+      <i class="fa-brands fa-instagram text-sm"></i>
+      <span>moaz_.3mk</span>
+    </a>
+  </div>
+  <nav class="flex items-center space-x-1 sm:space-x-2 overflow-x-auto py-1" id="main-nav">
+    <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600/30 text-cyan-400 border border-cyan-500/40 flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">الرئيسية</span></button>
+    <button type="button" data-nav="courses" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800 flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-graduation-cap"></i><span data-i18n="nav_courses">الكورسات</span></button>
+    <button type="button" data-nav="tools" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800 flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-screwdriver-wrench"></i><span data-i18n="nav_tools">الأدوات</span></button>
+    <button type="button" data-nav="legal" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800 flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-scale-balanced"></i><span data-i18n="nav_legal">القانون</span></button>
+    <button type="button" data-nav="glossary" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800 flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-book"></i><span data-i18n="nav_glossary">المصطلحات</span></button>
+  </nav>
+  <div class="flex items-center space-x-2 rtl:space-x-reverse text-xs font-mono">
+    <button type="button" id="btn-lang" class="bg-slate-900/90 px-3 py-1.5 rounded-lg border border-cyan-500/30 text-cyan-400 hover:bg-slate-800 transition flex items-center space-x-1.5 rtl:space-x-reverse"><i class="fa-solid fa-language"></i><span id="lang-label">EN</span></button>
+    <button type="button" id="btn-focus" class="bg-slate-900/90 px-3 py-1.5 rounded-lg border border-emerald-500/30 text-emerald-400 hover:bg-slate-800 transition flex items-center space-x-1.5 rtl:space-x-reverse" title="وضع التركيز"><i class="fa-solid fa-eye" id="focus-icon"></i><span data-i18n="focus">تركيز</span></button>
+  </div>
+</header>
+
+<main class="flex-grow container mx-auto px-4 py-6 max-w-7xl">
+
+<section id="view-home" class="view-section space-y-6">
+  <div class="bg-gradient-to-r from-blue-950/60 via-slate-900 to-cyber-card border border-blue-800/50 rounded-2xl p-6 sm:p-10 cyber-glow relative overflow-hidden">
+    <div class="absolute -left-10 -bottom-10 opacity-10 text-9xl text-cyan-400 pointer-events-none"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center space-x-2 rtl:space-x-reverse bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="home_badge">مكتبة معرفة مفتوحة — اختراق أخلاقي وأمن شبكات</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white glow-text" data-i18n="home_title">مكتبة Alpha للاختراق الأخلاقي</h1>
+      <p class="text-slate-300 text-sm sm:text-lg leading-relaxed reading-content" data-i18n="home_desc">مكتبة معرفية شاملة بالعربية والإنجليزية تشرح كيف يعمل الاختراق الأخلاقي، كيف تُستخدم أدوات Kali Linux و NetHunter، ما هو الأساس القانوني والأخلاقي للعمل، وكيف تحمي الأنظمة. كل درس فيه نسختان: نسخة سريعة للمراجعة، ونسخة مطوّلة جدًا للفهم العميق والاحتراف.</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button type="button" data-nav="courses" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-cyan-500/25 flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-book-open"></i><span data-i18n="home_cta_courses">ابدأ القراءة</span></button>
+        <button type="button" data-nav="legal" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 font-semibold px-5 py-2.5 rounded-xl text-sm transition-all flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-scale-balanced"></i><span data-i18n="home_cta_legal">الشروط القانونية</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-cyber-card border border-blue-900/40 p-6 rounded-xl space-y-3">
+      <div class="w-11 h-11 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h3 class="font-bold text-white" data-i18n="home_card1_title">4 كورسات</h3>
+      <p class="text-sm text-slate-400 reading-content" data-i18n="home_card1_desc">أساسيات الاختراق الأخلاقي، أمن الشبكات، أدوات Kali، القانون والأخلاقيات — كل درس بنسخة مطوّلة.</p>
+    </div>
+    <div class="bg-cyber-card border border-blue-900/40 p-6 rounded-xl space-y-3">
+      <div class="w-11 h-11 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <h3 class="font-bold text-white" data-i18n="home_card2_title">مكتبة أدوات</h3>
+      <p class="text-sm text-slate-400 reading-content" data-i18n="home_card2_desc">Nmap, Metasploit, Hydra, Wireshark, Nikto, Gobuster, Burp, John, Hashcat, Aircrack-ng وغيرها.</p>
+    </div>
+    <div class="bg-cyber-card border border-blue-900/40 p-6 rounded-xl space-y-3">
+      <div class="w-11 h-11 rounded-lg bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400 text-lg"><i class="fa-solid fa-scale-balanced"></i></div>
+      <h3 class="font-bold text-white" data-i18n="home_card3_title">قانون وأخلاقيات</h3>
+      <p class="text-sm text-slate-400 reading-content" data-i18n="home_card3_desc">الفرق بين الاختراق الأخلاقي والجريمة، القوانين، الإفصاح المسؤول.</p>
+    </div>
+  </div>
+</section>
+
+<section id="view-courses" class="view-section hidden space-y-6">
+  <div class="border-b border-blue-900/40 pb-4">
+    <h2 class="text-2xl font-bold text-white flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-graduation-cap text-cyan-400"></i><span data-i18n="courses_title">الكورسات</span></h2>
+    <p class="text-slate-400 text-sm mt-1" data-i18n="courses_desc">اختر كورس لفتح صفحة الدروس. كل درس فيه شرح سريع + زر "شرح مطوّل" لمحتوى تعليمي عميق جدًا.</p>
+  </div>
+  <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+</section>
+
+<section id="view-course-detail" class="view-section hidden space-y-6">
+  <button type="button" data-nav="courses" class="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-mono text-cyan-400 hover:text-cyan-300 bg-slate-900 px-3 py-1.5 rounded-lg border border-blue-900/50"><i class="fa-solid fa-arrow-right rtl:rotate-180"></i><span data-i18n="back_courses">رجوع للكورسات</span></button>
+  <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-6">
+    <aside class="bg-cyber-card border border-blue-900/50 rounded-xl p-4 h-fit lg:sticky lg:top-24">
+      <h3 class="text-xs font-mono uppercase text-cyan-400 mb-3" data-i18n="toc">المحتويات</h3>
+      <nav id="toc-list" class="space-y-1"></nav>
+      <div class="mt-4 pt-4 border-t border-blue-900/40">
+        <button type="button" id="btn-expand-all" class="w-full text-xs font-mono text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 px-2 py-1.5 rounded-lg border border-emerald-500/30 mb-2">فتح كل الشروحات</button>
+        <button type="button" id="btn-close-all" class="w-full text-xs font-mono text-slate-400 hover:text-slate-300 bg-slate-800 px-2 py-1.5 rounded-lg border border-blue-900/40">إغلاق الكل</button>
+      </div>
+    </aside>
+    <article id="course-detail-content" class="bg-cyber-card border border-blue-900/50 rounded-2xl p-6 sm:p-8 space-y-8 reading-content"></article>
+  </div>
+</section>
+
+<section id="view-tools" class="view-section hidden space-y-6">
+  <div class="border-b border-blue-900/40 pb-4">
+    <h2 class="text-2xl font-bold text-white flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-screwdriver-wrench text-emerald-400"></i><span data-i18n="tools_title">مكتبة الأدوات</span></h2>
+    <p class="text-slate-400 text-sm mt-1" data-i18n="tools_desc">شرح كل أداة، الغرض، الأمر النموذجي، والاستخدام المسؤول.</p>
+  </div>
+  <input id="tool-search" type="text" placeholder="ابحث عن أداة..." data-i18n-placeholder="tools_search" class="w-full bg-slate-900 border border-blue-900/50 rounded-lg px-4 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-cyan-500">
+  <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+</section>
+
+<section id="view-legal" class="view-section hidden space-y-6">
+  <div class="border-b border-blue-900/40 pb-4">
+    <h2 class="text-2xl font-bold text-white flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-scale-balanced text-yellow-400"></i><span data-i18n="legal_title">القانون والأخلاقيات</span></h2>
+    <p class="text-slate-400 text-sm mt-1" data-i18n="legal_desc">الشروط القانونية للاستخدام، سياسة الإفصاح المسؤول، والفرق بين الاختبار المصرح به والجريمة.</p>
+  </div>
+  <div id="legal-content" class="space-y-6 reading-content"></div>
+</section>
+
+<section id="view-glossary" class="view-section hidden space-y-6">
+  <div class="border-b border-blue-900/40 pb-4">
+    <h2 class="text-2xl font-bold text-white flex items-center space-x-2 rtl:space-x-reverse"><i class="fa-solid fa-book text-cyan-400"></i><span data-i18n="glossary_title">قاموس المصطلحات</span></h2>
+    <p class="text-slate-400 text-sm mt-1" data-i18n="glossary_desc">أهم مصطلحات الاختراق الأخلاقي وأمن الشبكات.</p>
+  </div>
+  <input id="gloss-search" type="text" placeholder="ابحث عن مصطلح..." data-i18n-placeholder="gloss_search" class="w-full bg-slate-900 border border-blue-900/50 rounded-lg px-4 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-cyan-500">
+  <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+</section>
+
+</main>
+
+<footer class="bg-cyber-card border-t border-blue-900/50 py-4 px-6 text-center text-xs font-mono text-slate-500 mt-auto">
+  [ALPHA::LIBRARY] // Ethical Hacking Knowledge Base // Read • Verify • Protect • Deep-Dive Enabled
+</footer>
+
+<script>
+/* ============ ADVANCED SECURITY ============ */
+// 1. Anti-Clickjacking
+if (window.top !== window.self) { window.top.location = window.self.location; }
+
+// 2. منع فتح DevTools واختصارات الكود
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if (e.key === 'F12' ||
+       (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+       (e.ctrlKey && e.key === 'U')) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// 3. Safe Storage
+const _ls = (() => {
+  try {
+    const p = '__alpha_probe__';
+    window.localStorage.setItem(p, p);
+    window.localStorage.removeItem(p);
+    return window.localStorage;
+  } catch (e) { return null; }
+})();
+function _get(k, d){ try { return _ls ? (_ls.getItem(k) ?? d) : d; } catch(e){ return d; } }
+function _set(k, v){ try { if (_ls) _ls.setItem(k, String(v)); } catch(e){} }
+
+/* ============ i18n Data ============ */
+const I18N = {
+  ar: {
+    nav_home:'الرئيسية', nav_courses:'الكورسات', nav_tools:'الأدوات', nav_legal:'القانون', nav_glossary:'المصطلحات', focus:'تركيز',
+    home_badge:'مكتبة معرفة مفتوحة — اختراق أخلاقي وأمن شبكات',
+    home_title:'مكتبة Alpha للاختراق الأخلاقي',
+    home_desc:'مكتبة معرفية شاملة بالعربية والإنجليزية تشرح كيف يعمل الاختراق الأخلاقي، كيف تُستخدم أدوات Kali Linux و NetHunter، ما هو الأساس القانوني والأخلاقي للعمل، وكيف تحمي الأنظمة. كل درس فيه نسختان: نسخة سريعة للمراجعة، ونسخة مطوّلة جدًا للفهم العميق والاحتراف.',
+    home_cta_courses:'ابدأ القراءة', home_cta_legal:'الشروط القانونية',
+    home_card1_title:'4 كورسات', home_card1_desc:'أساسيات الاختراق الأخلاقي، أمن الشبكات، أدوات Kali، القانون والأخلاقيات — كل درس بنسخة مطوّلة.',
+    home_card2_title:'مكتبة أدوات', home_card2_desc:'Nmap, Metasploit, Hydra, Wireshark, Nikto, Gobuster, Burp, John, Hashcat, Aircrack-ng.',
+    home_card3_title:'قانون وأخلاقيات', home_card3_desc:'الفرق بين الاختراق الأخلاقي والجريمة، القوانين، الإفصاح المسؤول.',
+    courses_title:'الكورسات', courses_desc:'اختر كورس لفتح صفحة الدروس. كل درس فيه شرح سريع + زر "شرح مطوّل" لمحتوى تعليمي عميق جدًا.',
+    back_courses:'رجوع للكورسات', toc:'المحتويات',
+    tools_title:'مكتبة الأدوات', tools_desc:'شرح كل أداة، الغرض، الأمر النموذجي، والاستخدام المسؤول.', tools_search:'ابحث عن أداة...',
+    legal_title:'القانون والأخلاقيات', legal_desc:'الشروط القانونية للاستخدام، سياسة الإفصاح المسؤول، والفرق بين الاختبار المصرح به والجريمة.',
+    glossary_title:'قاموس المصطلحات', glossary_desc:'أهم مصطلحات الاختراق الأخلاقي وأمن الشبكات.', gloss_search:'ابحث عن مصطلح...',
+    lessons:'دروس', open:'افتح الكورس', lessons_count:'درس',
+    deep_toggle:'📖 شرح مطوّل', deep_toggle_close:'✕ إغلاق الشرح'
+  },
+  en: {
+    nav_home:'Home', nav_courses:'Courses', nav_tools:'Tools', nav_legal:'Law', nav_glossary:'Glossary', focus:'Focus',
+    home_badge:'Open knowledge library — Ethical Hacking & Network Security',
+    home_title:'Alpha Ethical Hacking Library',
+    home_desc:'A comprehensive bilingual knowledge library explaining how ethical hacking works, how Kali Linux and NetHunter tools are used, the legal and ethical basis, and how to protect systems. Each lesson has two versions: quick reference, and a very deep expansion for mastery.',
+    home_cta_courses:'Start Reading', home_cta_legal:'Legal Terms',
+    home_card1_title:'4 Courses', home_card1_desc:'Ethical hacking fundamentals, network security, Kali tools, law & ethics — each with a deep expansion.',
+    home_card2_title:'Tool Library', home_card2_desc:'Nmap, Metasploit, Hydra, Wireshark, Nikto, Gobuster, Burp, John, Hashcat, Aircrack-ng.',
+    home_card3_title:'Law & Ethics', home_card3_desc:'Ethical hacking vs crime, laws, responsible disclosure.',
+    courses_title:'Courses', courses_desc:'Pick a course to open its lessons. Each lesson has a quick reference + a "Deep Dive" button for very deep educational content.',
+    back_courses:'Back to Courses', toc:'Contents',
+    tools_title:'Tool Library', tools_desc:'Each tool explained with purpose, typical command, and responsible usage.', tools_search:'Search a tool...',
+    legal_title:'Law & Ethics', legal_desc:'Legal terms of use, responsible disclosure, and the line between authorized testing and crime.',
+    glossary_title:'Glossary', glossary_desc:'Essential ethical hacking & network security terms.', gloss_search:'Search a term...',
+    lessons:'lessons', open:'Open Course', lessons_count:'lessons',
+    deep_toggle:'📖 Deep Dive', deep_toggle_close:'✕ Close Deep Dive'
+  }
+};
+let LANG = _get('alpha_lib_lang', 'ar');
+if (LANG !== 'ar' && LANG !== 'en') LANG = 'ar';
+
+/* ============ STATE ============ */
+let CURRENT_VIEW = 'home';
+let CURRENT_COURSE = null;
+
+/* ============ CORE FUNCTIONS ============ */
+function applyI18N(){
+  const d = I18N[LANG];
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k]) el.textContent = d[k]; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (d[k]) el.setAttribute('placeholder', d[k]); });
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  const lbl = document.getElementById('lang-label');
+  if (lbl) lbl.textContent = LANG === 'ar' ? 'EN' : 'AR';
+}
+
+function switchView(v, param = null){
+  CURRENT_VIEW = v; CURRENT_COURSE = param;
+  document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.remove('bg-blue-600/30','text-cyan-400','border','border-cyan-500/40');
+    b.classList.add('text-slate-400');
+  });
+  const el = document.getElementById('view-' + v);
+  if (el) el.classList.remove('hidden');
+
+  const navMap = { home:'nav-home', courses:'nav-courses', 'course-detail':'nav-courses', tools:'nav-tools', legal:'nav-legal', glossary:'nav-glossary' };
+  document.querySelectorAll(`[data-nav="${navMap[v]}"]`).forEach(btn => {
+      btn.classList.add('bg-blue-600/30','text-cyan-400','border','border-cyan-500/40');
+      btn.classList.remove('text-slate-400');
+  });
+
+  if (v === 'courses') renderCourses();
+  if (v === 'course-detail') renderCourseDetail(param);
+  if (v === 'tools') renderTools((document.getElementById('tool-search') || {}).value || '');
+  if (v === 'legal') renderLegal();
+  if (v === 'glossary') renderGlossary((document.getElementById('gloss-search') || {}).value || '');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function rerenderAll(){
+  if (CURRENT_VIEW === 'courses') renderCourses();
+  if (CURRENT_VIEW === 'course-detail') renderCourseDetail(CURRENT_COURSE);
+  if (CURRENT_VIEW === 'tools') renderTools((document.getElementById('tool-search') || {}).value || '');
+  if (CURRENT_VIEW === 'legal') renderLegal();
+  if (CURRENT_VIEW === 'glossary') renderGlossary((document.getElementById('gloss-search') || {}).value || '');
+}
+
+/* ============ EVENT DELEGATION ============ */
+document.addEventListener('click', function(e) {
+    const navBtn = e.target.closest('[data-nav]');
+    if (navBtn) {
+        const view = navBtn.getAttribute('data-nav');
+        switchView(view);
+        return;
+    }
+
+    const deepBtn = e.target.closest('[data-deep]');
+    if (deepBtn) {
+        const id = deepBtn.getAttribute('data-deep');
+        toggleDeep(id);
+        return;
+    }
+
+    const courseBtn = e.target.closest('[data-course]');
+    if (courseBtn) {
+        const id = courseBtn.getAttribute('data-course');
+        switchView('course-detail', id);
+        return;
+    }
+
+    if (e.target.closest('#btn-lang')) {
+        LANG = LANG === 'ar' ? 'en' : 'ar';
+        _set('alpha_lib_lang', LANG);
+        applyI18N();
+        rerenderAll();
+    }
+    if (e.target.closest('#btn-focus')) {
+        document.body.classList.toggle('focus-mode');
+        const on = document.body.classList.contains('focus-mode');
+        const ic = document.getElementById('focus-icon');
+        if (ic) ic.className = on ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+        _set('alpha_lib_focus', on ? '1' : '0');
+    }
+    if (e.target.closest('#btn-expand-all')) expandAllDeep(true);
+    if (e.target.closest('#btn-close-all')) expandAllDeep(false);
+});
+
+function toggleDeep(id) {
+  const content = document.getElementById('deep-' + id);
+  const btn = document.getElementById('btn-deep-' + id);
+  if (content && btn) {
+    const isHidden = content.classList.contains('hidden');
+    if (isHidden) {
+      content.classList.remove('hidden');
+      btn.classList.add('open');
+      btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> ` + I18N[LANG].deep_toggle_close;
+    } else {
+      content.classList.add('hidden');
+      btn.classList.remove('open');
+      btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> ` + I18N[LANG].deep_toggle;
+    }
+  }
+}
+
+function expandAllDeep(state) {
+  document.querySelectorAll('.deep-content').forEach(el => {
+    if (state) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+  document.querySelectorAll('.deep-toggle').forEach(btn => {
+    if (state) {
+      btn.classList.add('open');
+      btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> ` + I18N[LANG].deep_toggle_close;
+    } else {
+      btn.classList.remove('open');
+      btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> ` + I18N[LANG].deep_toggle;
+    }
+  });
+}
+
+/* ============ DATA: COURSES ============ */
+const COURSES = [
+{
+  id:'fundamentals', icon:'fa-shield-halved',
+  title:{ar:'أساسيات الاختراق الأخلاقي', en:'Ethical Hacking Fundamentals'},
+  desc:{ar:'ما هو الاختراق الأخلاقي، دورة حياة الـPentest، الفرق بين Red/Blue/Purple Team، وميثاق الإذن.', en:'What ethical hacking is, the pentest lifecycle, Red/Blue/Purple Team, and the authorization charter.'},
+  lessons:[
+    { id:'what', title:{ar:'ما هو الاختراق الأخلاقي؟', en:'What is Ethical Hacking?'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">ما هو الاختراق الأخلاقي؟</h2>
+<p>الاختراق الأخلاقي هو عملية تقييم أمني منهجية يقوم بها متخصص مؤهل، بإذن كتابي موثق من مالك النظام، ووفق نطاق محدد (Scope) وقواعد اشتباك (Rules of Engagement) متفق عليها. الهدف ليس العبث — الهدف إيجاد الثغرات قبل المهاجمين، وتوثيقها، واقتراح إصلاحات قابلة للتنفيذ.</p>
+<h3 class="text-lg font-bold text-cyan-300 mt-5 mb-2">أركان العمل الأخلاقي الأربعة</h3>
+<ul class="list-disc list-inside space-y-2 text-slate-300">
+<li><strong>الإذن:</strong> عقد موقع من جهة مخوّلة قانونيًا. بدون إذن، حتى ping واحد ممكن يكون جريمة.</li>
+<li><strong>النطاق:</strong> قائمة صريحة بالنطاقات والـIPs والتطبيقات والساعات المسموح فيها. أي شيء خارجها ممنوع.</li>
+<li><strong>السرية:</strong> كل بيانات تُرى أثناء الاختبار سرية، لا تُنسخ، لا تُشارك، تُمسح بعد التقرير.</li>
+<li><strong>الإفصاح المسؤول:</strong> الثغرات تُبلَّغ للجهة المالكة أولًا بفترة معقولة (عادة 90 يومًا) قبل أي نشر.</li>
+</ul>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">What is Ethical Hacking?</h2>
+<p>Ethical hacking is a systematic security assessment performed by a qualified professional, with written and documented permission from the system owner, under a defined scope and agreed-upon Rules of Engagement. The goal is to find vulnerabilities before attackers do, document them, and propose actionable fixes.</p>
+<h3 class="text-lg font-bold text-cyan-300 mt-5 mb-2">The Four Pillars</h3>
+<ul class="list-disc list-inside space-y-2 text-slate-300">
+<li><strong>Authorization:</strong> A signed contract from a legally authorized party. Without it, even one ping may be a crime.</li>
+<li><strong>Scope:</strong> An explicit list of domains, IPs, applications, and permitted hours. Anything outside is off-limits.</li>
+<li><strong>Confidentiality:</strong> All data seen during testing is confidential, not copied, not shared, and destroyed after the report.</li>
+<li><strong>Responsible Disclosure:</strong> Vulnerabilities are reported to the owning party first, with a reasonable window (usually 90 days) before publication.</li>
+</ul>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في فلسفة الاختراق الأخلاقي</h3>
+<p>الاختراق الأخلاقي ليس مجرد "تشغيل أدوات"، بل هو <strong>عقلية</strong> تعتمد على التفكير كالمهاجم لبناء دفاعات أقوى. في هذا القسم المطول، سنفكك كل ركن من الأركان الأربعة بالتفصيل الممل، مع أمثلة من أرض الواقع.</p>
+<h4>1. الإذن (Authorization) - المفتاح القانوني</h4>
+<p>كثير من المبتدئين يظنون أن "أنا بختبر أمن موقعي الشخصي" يكفي. لكن ماذا لو كان الموقع مستضافاً على سيرفر مشترك (Shared Hosting)؟ فحصك للموقع قد يؤثر على السيرفر بأكمله، مما يجعلك تعرض بيانات مستخدمين آخرين للخطر. الإذن يجب أن يكون مكتوباً (Written Authorization) وموقعاً (Signed) من شخص يملك الصلاحية القانونية (مثل المدير التنفيذي أو مالك الشركة)، وليس مجرد موافقة شفهية من صديق يعمل في قسم الـIT.</p>
+<blockquote>ملاحظة قانونية: في معظم القوانين، الإذن الشفهي لا قيمة له في المحكمة. العقد المكتوب هو درعك الوحيد.</blockquote>
+<h4>2. النطاق (Scope) - حدود اللعب</h4>
+<p>تخيل أن الشركة أعطتك الإذن بفحص <code>api.company.com</code>. أنت بدأت الفحص، ولقيت ثغرة تسمح لك بالوصول لـ <code>internal.company.com</code>. هل تفحصها؟ <strong>لا.</strong> طالما أنها خارج النطاق المكتوب، فأنت ترتكب جريمة إذا لمستها. النطاق يشمل:</p>
+<ul>
+<li>الـIPs والـDomains المحددة بدقة.</li>
+<li>التطبيقات (مثلاً: تطبيق الموبايل فقط، أو الويب فقط).</li>
+<li>الساعات المسموح فيها بالفحص (لتجنب تعطيل الخدمة أثناء ساعات العمل).</li>
+<li>الاستثناءات (مثلاً: ممنوع عمل DoS أو ممنوع كسر كلمات السر).</li>
+</ul>
+<h4>3. السرية (Confidentiality) - عقد الشرف</h4>
+<p>أثناء الفحص، قد تصادف بيانات عملاء، كلمات سر، أو أسرار تجارية. هذه البيانات هي أمانة. لا تحفظها على جهازك الشخصي، ولا تشاركها على تويتر أو في مجموعات تيليجرام "للتفاخر". أفضل الممارسات هي تشفير أي داتا يتم جمعها، وتدميرها بأمان بعد كتابة التقرير.</p>
+<h4>4. الإفصاح المسؤول (Responsible Disclosure)</h4>
+<p>عندما تجد ثغرة حرجة، لا تنشرها. التواصل مع الشركة يجب أن يكون خاصاً. إذا لم تستجب الشركة بعد 90 يوماً، يمكنك تصعيد الأمر لجهة تنظيمية أو CERT، وبعدها يمكنك النشر بشرط حماية بيانات المستخدمين.</p>
+<h3>أنواع الاختبارات بالتفصيل</h3>
+<table>
+<thead><tr><th>النوع</th><th>المعرفة المسبقة</th><th>الهدف</th><th>الاستخدام</th></tr></thead>
+<tbody>
+<tr><td>Black Box</td><td>صفر معلومات</td><td>محاكاة مهاجم خارجي</td><td>اختبار الدفاعات الخارجية</td></tr>
+<tr><td>White Box</td><td>كود المصدر + البنية التحتية</td><td>أعمق فحص ممكن</td><td>فحص داخلي دقيق (SAST + DAST)</td></tr>
+<tr><td>Grey Box</td><td>معلومات جزئية (مستخدم عادي)</td><td>محاكاة هجوم داخلي</td><td>اختبار الصلاحيات (Privilege Escalation)</td></tr>
+</tbody>
+</table>`,
+      en:`<h3>Deep Dive: The Philosophy of Ethical Hacking</h3>
+<p>Ethical hacking is not just "running tools"; it's a <strong>mindset</strong> of thinking like an attacker to build stronger defenses. In this extensive section, we will break down the Four Pillars with real-world examples.</p>
+<h4>1. Authorization - The Legal Key</h4>
+<p>Many beginners think "I'm testing my own website" is enough. But what if it's on a Shared Hosting server? Your scan could affect the entire server, compromising other users' data. Authorization must be written and signed by someone with legal authority (like a CEO or owner), not just a verbal "ok" from an IT friend.</p>
+<blockquote>Legal note: In most jurisdictions, verbal permission is worthless in court. The written contract is your only shield.</blockquote>
+<h4>2. Scope - The Boundaries</h4>
+<p>Imagine the company authorized you to test <code>api.company.com</code>. You find a flaw that lets you access <code>internal.company.com</code>. Do you scan it? <strong>No.</strong> If it's outside the written scope, touching it is a crime. Scope includes:</p>
+<ul>
+<li>Specific IPs and Domains.</li>
+<li>Applications (e.g., Web only, or Mobile only).</li>
+<li>Permitted hours (to avoid disruption during business hours).</li>
+<li>Exclusions (e.g., No DoS, No password cracking).</li>
+</ul>
+<h4>3. Confidentiality - The Honor Code</h4>
+<p>During testing, you may encounter customer data, passwords, or trade secrets. This data is a trust. Don't save it on your personal PC, and never share it on Twitter or Telegram for "bragging rights". Best practice is to encrypt any collected data and securely destroy it after the report.</p>
+<h4>4. Responsible Disclosure</h4>
+<p>When you find a critical vulnerability, you don't publish it. Contact the company privately. If they don't respond after 90 days, you can escalate to a CERT or regulator, and then you may publish provided user data is protected.</p>`
+    }},
+    { id:'lifecycle', title:{ar:'دورة حياة اختبار الاختراق', en:'Penetration Testing Lifecycle'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">دورة حياة اختبار الاختراق</h2>
+<p>كل engagement ناجح يمشي على ست مراحل. أي مرحلة تتخطاها = تقرير ضعيف أو مخاطرة قانونية.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Penetration Testing Lifecycle</h2>
+<p>Every successful engagement follows six phases. Skip any = weak report or legal exposure.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في مراحل الـ Pentest</h3>
+<p>دورة حياة اختبار الاختراق هي العمود الفقري لأي عملية أمنية ناجحة. إغفال أي مرحلة يعني إما تقريراً ناقصاً أو كارثة قانونية. دعنا نتعمق في كل مرحلة:</p>
+<h4>المرحلة الأولى: ما قبل الارتباط (Pre-Engagement)</h4>
+<p>هنا يتم وضع القواعد. يتم توقيع العقد (NDA) وقواعد الاشتباك (RoE). يجب أن تحدد بوضوح: هل يسمح لك باستخدام أدوات مثل SQLMap؟ هل يُسمح بـ Social Engineering؟ ما هي أرقام الطوارئ إذا تعطل السيرفر؟ في هذه المرحلة، يُحدد نوع الاختبار (Black, White, Grey Box). بدون هذه المرحلة، أنت لست مخترقاً أخلاقياً، أنت مجرم.</p>
+<h4>المرحلة الثانية: الاستطلاع (Reconnaissance)</h4>
+<p>الاستطلاع ينقسم لنوعين:</p>
+<ul>
+<li><strong>Passive Recon:</strong> جمع المعلومات دون لمس الهدف. مثلاً استخدام Shodan.io للبحث عن السيرفرات المكشوفة، أو استخدام Google Dorks (مثل <code>site:target.com filetype:pdf</code>) للبحث عن ملفات مسربة. هذا النوع آمن قانونياً لأنه لا يرسل أي باكت للهدف.</li>
+<li><strong>Active Recon:</strong> إرسال باكتات للهدف (مثل Nmap أو ping). هذا يتطلب أن يكون الهدف داخل النطاق (Scope) المصرح به.</li>
+</ul>
+<h4>المرحلة الثالثة: المسح والتعداد (Scanning & Enumeration)</h4>
+<p>هنا تبدأ برامجك في التحدث مع الهدف. التعداد (Enumeration) هو الأهم: معرفة إصدار الـ OS، الخدمات التي تعمل (مثل Apache 2.4.49)، المستخدمين (عبر SMB أو LDAP)، والمشاركات (Shares). كل معلومة صغيرة هنا قد تكون المفتاح للاستغلال.</p>
+<h4>المرحلة الرابعة: الاستغلال (Exploitation)</h4>
+<p>استخدام الثغرة للدخول. القاعدة الذهبية هنا هي <strong>أقل ضرر ممكن</strong>. لا تستخدم Exploit يسبب Denial of Service إلا إذا كان مسموحاً صراحة. دائماً وثق الـ Payload المستخدم. في هذه المرحلة، تأكد من أنك لا تدمر أي بيانات أو تترك آثاراً غير مرغوبة (إذا كان الاختبار Covert).</p>
+<h4>المرحلة الخامسة: ما بعد الاستغلال (Post-Exploitation)</h4>
+<p>أنت داخل النظام الآن. ماذا تفعل؟ تبحث عن Privilege Escalation (مثلاً من مستخدم عادي إلى root). تبحث عن Passwords، Hashes، أو بيانات حساسة. تحاول التحرك جانبياً (Lateral Movement) للوصول لسيرفرات أخرى داخل الشبكة. كل هذا يجب أن يكون داخل حدود النطاق.</p>
+<h4>المرحلة السادسة: التقرير (Reporting)</h4>
+<p>التقرير هو المنتج النهائي. التقرير الجيد يحتوي على جزء تنفيذي (للإدارة، بدون مصطلحات تقنية معقدة) وجزء تقني (للمطورين، يشرح الثغرة وكيفية إصلاحها بالأكواد). كل ثغرة يجب أن تأخذ تقييم CVSS (من 0 إلى 10). التقرير السيئ يمحو كل مجهودك.</p>`,
+      en:`<h3>Deep Dive: The Pentest Phases</h3>
+<p>The pentest lifecycle is the backbone of any successful security operation. Skipping a phase means either a weak report or a legal disaster. Let's dive into each phase:</p>
+<h4>Phase 1: Pre-Engagement</h4>
+<p>Rules are established here. NDAs and Rules of Engagement (RoE) are signed. Define clearly: Are you allowed to use SQLMap? Is Social Engineering permitted? What is the emergency contact if the server crashes? This phase determines the test type (Black, White, Grey Box). Without it, you are not an ethical hacker; you are a criminal.</p>
+<h4>Phase 2: Reconnaissance</h4>
+<p>Recon is split into two:</p>
+<ul>
+<li><strong>Passive Recon:</strong> Gathering info without touching the target. Using Shodan.io to find exposed servers, or Google Dorks (e.g., <code>site:target.com filetype:pdf</code>) to find leaked files. This is legally safe as it sends no packets.</li>
+<li><strong>Active Recon:</strong> Sending packets (like Nmap or ping). This requires the target to be in the authorized scope.</li>
+</ul>
+<h4>Phase 3: Scanning & Enumeration</h4>
+<p>Here your tools talk to the target. Enumeration is crucial: OS version, running services (e.g., Apache 2.4.49), users (via SMB/LDAP), and shares. Any small detail could be the key to exploitation.</p>
+<h4>Phase 4: Exploitation</h4>
+<p>Using the flaw to gain access. The golden rule: <strong>minimum impact</strong>. Don't use a DoS-triggering exploit unless explicitly allowed. Always document the payload. Ensure you don't destroy data or leave unwanted traces (if testing Covert).</p>
+<h4>Phase 5: Post-Exploitation</h4>
+<p>You are inside. Now what? Look for Privilege Escalation (e.g., user to root). Search for passwords, hashes, or sensitive data. Attempt Lateral Movement to reach other internal servers. All within scope.</p>
+<h4>Phase 6: Reporting</h4>
+<p>The final product. A good report has an executive summary (for management) and a technical section (for developers with remediation code). Every finding must have a CVSS score (0-10). A bad report erases all your hard work.</p>`
+    }},
+    { id:'teams', title:{ar:'Red / Blue / Purple Team', en:'Red / Blue / Purple Team'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Red / Blue / Purple Team</h2>
+<ul class="list-disc list-inside space-y-3 text-slate-300 mt-3">
+<li><strong>Red Team:</strong> يهاجم لاختبار الكشف والاحتواء، مش لإيجاد ثغرة فقط. غالبًا covert.</li>
+<li><strong>Blue Team:</strong> SOC, incident responders, threat hunters. يبنون detections ويردون على الحوادث.</li>
+<li><strong>Purple Team:</strong> تعاون. Red يشارك TTPs، Blue يشارك log coverage. النتيجة أمن حقيقي.</li>
+</ul>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Red / Blue / Purple Team</h2>
+<ul class="list-disc list-inside space-y-3 text-slate-300 mt-3">
+<li><strong>Red Team:</strong> attacks to test detect-and-contain, not just find bugs. Often covert.</li>
+<li><strong>Blue Team:</strong> SOC, IR, threat hunters. Build detections, respond.</li>
+<li><strong>Purple Team:</strong> collaboration. Red shares TTPs, Blue shares log coverage. Result: real security.</li>
+</ul>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في الفرق الثلاثة (Red, Blue, Purple)</h3>
+<p>في عالم الأمن السيبراني الحديث، لم يعد يكفي أن تكون "مخترقاً". الشركات الكبرى تبني فرقاً متخصصة لمواجهة التهديدات المتقدمة.</p>
+<h4>Red Team (الفريق الأحمر)</h4>
+<p>الهدف ليس مجرد إيجاد ثغرة، بل محاكاة هجوم كامل (Adversary Emulation). مثلاً، إرسال إيميل Phishing، الحصول على وصول أولي، ثم التحرك جانبياً للوصول إلى الـ Domain Controller. الهدف هو اختبار الكشف والاستجابة (Detection & Response). هل الـ SOC لاحظ الهجوم؟ أم أنهم كانوا نائمين؟</p>
+<h4>Blue Team (الفريق الأزرق)</h4>
+<p>هم المدافعون. يشملون محللي SOC، ومهندسي الـ SIEM، ومستجيبي الحوادث (Incident Responders). يعملون على تحليل السجلات (Logs)، بناء قواعد الكشف، وتحديث أنظمة الـ EDR. الفريق الأزرق الناجح لا يكتفي بالصد، بل يبحث عن التهديدات بنشاط (Threat Hunting).</p>
+<h4>Purple Team (الفريق البنفسجي)</h4>
+<p>هو التعاون المباشر بين الفريقين. مثلاً، يقوم الـ Red Team بتشغيل تقنية معينة (TTP)، ويقوم الـ Blue Team بالتحقق مما إذا كانت أدواتهم كشفتها أم لا. إذا لم تكشف، يتم تحديث قواعد الـ SIEM فوراً. النتيجة هي تحسين الأمن بشكل مستمر.</p>`,
+      en:`<h3>Deep Dive: The Three Teams</h3>
+<p>In modern cybersecurity, being a "hacker" is not enough. Enterprises build specialized teams to counter advanced threats.</p>
+<h4>Red Team</h4>
+<p>The goal is not just finding a bug, but full Adversary Emulation. E.g., Phishing email, gaining initial access, then lateral movement to the Domain Controller. The goal is to test Detection & Response. Did the SOC notice the attack? Or were they asleep?</p>
+<h4>Blue Team</h4>
+<p>The defenders. Includes SOC analysts, SIEM engineers, and Incident Responders. They analyze logs, build detection rules, and update EDR systems. A successful Blue Team doesn't just wait; they actively Threat Hunt.</p>
+<h4>Purple Team</h4>
+<p>Direct collaboration. E.g., Red Team executes a TTP, and Blue Team verifies if their tools detected it. If not, SIEM rules are updated immediately. The result is continuous security improvement.</p>`
+    }}
+  ]
+},
+{
+  id:'netsec', icon:'fa-network-wired',
+  title:{ar:'أمن الشبكات واختبار اختراقها', en:'Network Security & Pentesting'},
+  desc:{ar:'TCP/IP، الطبقات، أنواع المسح، MITM، DNS Spoofing، والأمن اللاسلكي.', en:'TCP/IP, layers, scan types, MITM, DNS spoofing, wireless security.'},
+  lessons:[
+    { id:'osi', title:{ar:'نموذج OSI و TCP/IP عمليًا', en:'OSI & TCP/IP in Practice'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">نموذج OSI و TCP/IP عمليًا</h2>
+<p>لو مش فاهم الطبقات، كل أداة هتبقى صندوق أسود. النموذج مش نظري — خريطة لتحديد أين يعمل كل بروتوكول وكل هجوم.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">OSI & TCP/IP in Practice</h2>
+<p>If you don't understand layers, every tool is a black box. The model maps where each protocol and attack lives.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في الشبكات والطبقات</h3>
+<p>لفهم كيفية عمل أدوات مثل Nmap و Wireshark، يجب فهم كيفية تغليف البيانات (Encapsulation).</p>
+<h4>رحلة الباكت (The Journey of a Packet)</h4>
+<p>عندما تكتب <code>ping google.com</code>:</p>
+<ol>
+<li><strong>Application Layer:</strong> يتم إنشاء طلب ICMP Echo.</li>
+<li><strong>Transport Layer:</strong> لا يوجد TCP/UDP هنا، ICMP يعمل مباشرة فوق IP.</li>
+<li><strong>Network Layer:</strong> يتم إضافة IP Header يحتوي على IP المصدر والهدف.</li>
+<li><strong>Data Link Layer:</strong> يتم وضع الباكت في Ethernet Frame مع MAC Address الخاص بالراوتر.</li>
+<li><strong>Physical Layer:</strong> يتم تحويل البيانات إلى إشارات كهربائية أو ضوئية.</li>
+</ol>
+<h4>TCP Three-Way Handshake بعمق</h4>
+<p>هو أساس الاتصال الموثوق. أي اتصال TCP يبدأ بـ:</p>
+<pre>Client -> Server: SYN (Seq=100)
+Server -> Client: SYN-ACK (Seq=200, Ack=101)
+Client -> Server: ACK (Ack=201)</pre>
+<p>ماذا لو أردنا فحص بورت بدون إكمال الاتصال؟ نستخدم SYN Scan:</p>
+<pre>Scanner -> Target: SYN
+Target -> Scanner: SYN-ACK (Port Open)
+Scanner -> Target: RST (Abort connection)</pre>
+<p>لأن الاتصال لم يكتمل، فإن معظم التطبيقات لا تسجل هذا الاتصال في الـ Logs (لأنه لم يتم تسليم البيانات)، مما يجعله شبحاً (Stealth). لكن أنظمة الـ IDS المتقدمة تكتشفه.</p>`,
+      en:`<h3>Deep Dive: Networks and Layers</h3>
+<p>To understand Nmap and Wireshark, you must understand Encapsulation.</p>
+<h4>The Journey of a Packet</h4>
+<p>When you type <code>ping google.com</code>:</p>
+<ol>
+<li><strong>Application Layer:</strong> ICMP Echo Request is created.</li>
+<li><strong>Transport Layer:</strong> No TCP/UDP here; ICMP sits directly over IP.</li>
+<li><strong>Network Layer:</strong> IP Header added (Source and Dest IP).</li>
+<li><strong>Data Link Layer:</strong> Placed in Ethernet Frame with MAC addresses.</li>
+<li><strong>Physical Layer:</strong> Converted to electrical/optical signals.</li>
+</ol>
+<h4>TCP Handshake Deep Dive</h4>
+<pre>Client -> Server: SYN (Seq=100)
+Server -> Client: SYN-ACK (Seq=200, Ack=101)
+Client -> Server: ACK (Ack=201)</pre>
+<p>For a SYN Scan:</p>
+<pre>Scanner -> Target: SYN
+Target -> Scanner: SYN-ACK (Port Open)
+Scanner -> Target: RST (Abort connection)</pre>
+<p>Since the connection is aborted, most apps don't log it. It's stealthy, but advanced IDS catches it.</p>`
+    }},
+    { id:'scanning', title:{ar:'أنواع المسح (Scanning)', en:'Scanning Types'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">أنواع المسح</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 mt-3">
+<li><strong>TCP Connect (-sT):</strong> handshake كامل. صاخب، يعمل بدون root.</li>
+<li><strong>TCP SYN (-sS):</strong> نصف handshake. stealth أعلى، يحتاج root.</li>
+<li><strong>UDP (-sU):</strong> بطيء، يكشف DNS, SNMP, DHCP. الفشل المتكرر طبيعي (open|filtered).</li>
+</ul>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Scanning Types</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 mt-3">
+<li><strong>TCP Connect (-sT):</strong> full handshake. Noisy, no root needed.</li>
+<li><strong>TCP SYN (-sS):</strong> half handshake. Stealthier, needs root.</li>
+<li><strong>UDP (-sU):</strong> slow, reveals DNS, SNMP, DHCP. Repeated failure normal (open|filtered).</li>
+</ul>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في أنواع المسح</h3>
+<p>اختيار نوع المسح يعتمد على بيئة الهدف. هل هناك جدار حماية (Firewall)؟ هل هناك نظام كشف تسلل (IDS)؟</p>
+<ul>
+<li><strong>TCP Connect:</strong> يستخدم system call <code>connect()</code>. سهل الكشف جداً لأنه يكمل الاتصال ويسجل في الـ Application Logs.</li>
+<li><strong>TCP SYN (Half-Open):</strong> لا يكمل الاتصال. سريع وصامت نسبياً. لكنه يحتاج صلاحيات root لإنشاء raw packets.</li>
+<li><strong>UDP Scan:</strong> صعب جداً. لأن UDP لا يرد بـ ACK. إذا كان البورت مغلقاً، يرد بـ ICMP Port Unreachable. إذا كان مفتوحاً، لا يرد (أو يرد ببيانات). لذلك Nmap يضطر للانتظار (timeout)، مما يجعل المسح بطيئاً جداً.</li>
+<li><strong>NULL, FIN, Xmas:</strong> تعتمد على ثغرة في TCP RFC. إذا كان البورت مغلقاً، يرد النظام بـ RST. إذا كان مفتوحاً، يتجاهل الحزمة. هذا يتخطى بعض الـ Stateless Firewalls.</li>
+</ul>`,
+      en:`<h3>Deep Dive: Scanning Types</h3>
+<p>The choice of scan depends on the target environment.</p>
+<ul>
+<li><strong>TCP Connect:</strong> Uses <code>connect()</code>. Easily detected as it completes the connection.</li>
+<li><strong>TCP SYN:</strong> Half-open. Fast and quiet. Requires root for raw packets.</li>
+<li><strong>UDP Scan:</strong> Very slow. Open ports often don't reply. Closed ports send ICMP Unreachable. Nmap must wait for timeouts.</li>
+<li><strong>NULL, FIN, Xmas:</strong> Exploits TCP RFC behavior. Closed ports reply with RST. Open ports ignore. Bypasses stateless firewalls.</li>
+</ul>`
+    }},
+    { id:'mitm', title:{ar:'MITM و DNS Spoofing', en:'MITM & DNS Spoofing'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">MITM و DNS Spoofing</h2>
+<h3 class="text-lg font-bold text-cyan-300 mt-4 mb-2">ARP Spoofing</h3>
+<p>الضحية يبعت ARP. المهاجم يرد بـgratuitous ARP يربط IP الراوتر بالـMAC بتاعه. النتيجة: كل ترافيك الضحية يعدّي عليه. أدوات: arpspoof, ettercap, bettercap.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">MITM & DNS Spoofing</h2>
+<h3 class="text-lg font-bold text-cyan-300 mt-4 mb-2">ARP Spoofing</h3>
+<p>Victim sends ARP. Attacker replies with gratuitous ARP binding router IP to attacker MAC. All victim traffic traverses attacker. Tools: arpspoof, ettercap, bettercap.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في هجمات الرجل في المنتصف (MITM)</h3>
+<p>الهجوم يعتمد على ثقة البروتوكولات القديمة. ARP لا يملك أي نظام مصادقة. أي جهاز يمكنه ادعاء أنه الراوتر.</p>
+<pre># تفعيل IP Forwarding
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# بدء ARP Spoofing باستخدام ettercap
+ettercap -T -M arp:remote /192.168.1.1/ /192.168.1.100/</pre>
+<p>الدفاع: استخدام Dynamic ARP Inspection (DAI) في السويتشات، وتشفير الترافيك بـ HTTPS.</p>`,
+      en:`<h3>Deep Dive: MITM Attacks</h3>
+<p>Exploits legacy protocol trust. ARP has no authentication. Any device can claim to be the router.</p>
+<pre># Enable IP Forwarding
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# Start ARP Spoofing with ettercap
+ettercap -T -M arp:remote /192.168.1.1/ /192.168.1.100/</pre>
+<p>Defense: Dynamic ARP Inspection (DAI) on switches, HTTPS encryption.</p>`
+    }},
+    { id:'wifi', title:{ar:'أمن الشبكات اللاسلكية', en:'Wireless Security'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">أمن الشبكات اللاسلكية</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300">
+<li><strong>WEP:</strong> مكسور تمامًا. لا يُستخدم.</li>
+<li><strong>WPA (TKIP):</strong> ضعيف. لا يُستخدم.</li>
+<li><strong>WPA2 (AES):</strong> قوي مع كلمة سر قوية. فيه KRACK (2017) — يُعالج بتحديثات.</li>
+<li><strong>WPA3 (SAE):</strong> يقاوم offline dictionary. الافتراضي الحديث.</li>
+</ul>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Wireless Security</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300">
+<li><strong>WEP:</strong> fully broken. Obsolete.</li>
+<li><strong>WPA (TKIP):</strong> weak. Obsolete.</li>
+<li><strong>WPA2 (AES):</strong> strong with a strong passphrase. Has KRACK (2017).</li>
+<li><strong>WPA3 (SAE):</strong> resists offline dictionary. Modern default.</li>
+</ul>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في أمن الواي فاي</h3>
+<p>الـ WEP كان يعتمد على RC4 مع Initialization Vector (IV) صغير (24-bit). تكرار الـ IV يسمح باستخراج المفتاح عبر إحصاءات. الـ WPA2 يعتمد على AES-CCMP وهو قوي، لكنه يعاني من هجمات تستهدف المصافحة (4-Way Handshake).</p>
+<p>عندما يقوم جهاز بالاتصال بشبكة WPA2، تحدث مصافحة (4-way handshake). إذا استطعت اعتراض هذه المصافحة، يمكنك محاولة كسرها Offline عبر أدوات مثل Hashcat. هجوم Deauth يُستخدم لإجبار الجهاز على إعادة الاتصال لاعتراض المصافحة.</p>`,
+      en:`<h3>Deep Dive: Wireless Security</h3>
+<p>WEP used RC4 with a small 24-bit IV. IV collisions allowed key extraction via statistical attacks. WPA2 uses AES-CCMP, which is strong, but vulnerable to attacks on the 4-Way Handshake.</p>
+<p>When a device connects to WPA2, a 4-way handshake occurs. If you capture this handshake, you can crack it Offline using Hashcat. A Deauth attack forces the device to reconnect.</p>`
+    }}
+  ]
+},
+{
+  id:'kalitools', icon:'fa-terminal',
+  title:{ar:'أدوات Kali و NetHunter', en:'Kali & NetHunter Tools'},
+  desc:{ar:'شرح كل أداة من أدوات Kali، استخدامها الصحيح، والأوامر النموذجية.', en:'Each Kali tool explained, correct use, and typical commands.'},
+  lessons:[
+    { id:'nmap', title:{ar:'Nmap — ماسح الشبكات', en:'Nmap — Network Scanner'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Nmap</h2>
+<p>المرجع الأول لمسح الشبكات. يستخدم raw packets لتحديد hosts, ports, services, OS. ضمن نطاق مصرح به فقط.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Nmap</h2>
+<p>The reference network scanner. Raw packets to identify hosts, ports, services, OS. Only within authorized scope.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Nmap</h3>
+<p>Nmap (Network Mapper) هو أداة مفتوحة المصدر لاستكشاف الشبكات. الـ NSE (Nmap Scripting Engine) يسمح بكتابة سكربتات Lua لفحص ثغرات محددة.</p>
+<pre>nmap -sV -p 445 --script=smb-vuln-ms17-010 192.168.1.10</pre>`,
+      en:`<h3>Deep Dive: Nmap</h3>
+<p>Nmap is an open-source network explorer. The NSE (Nmap Scripting Engine) allows Lua scripts to check for specific vulnerabilities.</p>
+<pre>nmap -sV -p 445 --script=smb-vuln-ms17-010 192.168.1.10</pre>`
+    }},
+    { id:'metasploit', title:{ar:'Metasploit Framework', en:'Metasploit Framework'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Metasploit</h2>
+<p>منصة استغلال modular. كل exploit + payload + encoder + listener.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Metasploit</h2>
+<p>Modular exploitation platform. Each exploit + payload + encoder + listener.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Metasploit</h3>
+<p>Metasploit هو المعيار الصناعي للاستغلال. الـ Payload يمكن أن يكون Staged (يأتي على جزئين) أو Stageless (ملف واحد).</p>
+<pre>use exploit/windows/smb/ms17_010_eternalblue
+set RHOSTS 192.168.1.10
+run</pre>`,
+      en:`<h3>Deep Dive: Metasploit</h3>
+<p>Metasploit is the industry standard. Payloads can be Staged (2 parts) or Stageless (1 file).</p>
+<pre>use exploit/windows/smb/ms17_010_eternalblue
+set RHOSTS 192.168.1.10
+run</pre>`
+    }},
+    { id:'hydra', title:{ar:'Hydra — كسر المصادقة', en:'Hydra — Auth Cracker'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Hydra</h2>
+<p>brute-force متعدد البروتوكولات.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Hydra</h2>
+<p>Multi-protocol brute-force.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Hydra</h3>
+<p>Hydra يدعم أكثر من 50 بروتوكولاً. يتميز بالسرعة العالية عبر تقنية Threading.</p>
+<pre>hydra -L users.txt -P passwords.txt -t 16 -V ssh://192.168.1.10</pre>`,
+      en:`<h3>Deep Dive: Hydra</h3>
+<p>Supports 50+ protocols. High speed via threading.</p>
+<pre>hydra -L users.txt -P passwords.txt -t 16 -V ssh://192.168.1.10</pre>`
+    }},
+    { id:'wireshark', title:{ar:'Wireshark و Tshark', en:'Wireshark & Tshark'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Wireshark</h2>
+<p>محلل بروتوكولات GUI.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Wireshark</h2>
+<p>GUI protocol analyzer.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Wireshark</h3>
+<p>Wireshark يحول البيانات الخام إلى معلومات مقروءة. الفلاتر هي المفتاح:</p>
+<pre>http.request.method == "POST"
+ip.addr == 192.168.1.10 && tcp.port == 80</pre>`,
+      en:`<h3>Deep Dive: Wireshark</h3>
+<p>Converts raw data to readable info. Filters are key:</p>
+<pre>http.request.method == "POST"
+ip.addr == 192.168.1.10 && tcp.port == 80</pre>`
+    }},
+    { id:'nikto', title:{ar:'Nikto — ماسح ويب', en:'Nikto — Web Scanner'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Nikto</h2>
+<p>ماسح خوادم ويب.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Nikto</h2>
+<p>Web server scanner.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Nikto</h3>
+<p>يبحث عن ملفات حساسة مثل /admin/، /backup.zip، وملفات التكوين.</p>`,
+      en:`<h3>Deep Dive: Nikto</h3>
+<p>Looks for sensitive files like /admin/, /backup.zip.</p>`
+    }},
+    { id:'gobuster', title:{ar:'Gobuster — Directory Buster', en:'Gobuster — Directory Buster'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Gobuster</h2>
+<p>brute-force للـ URIs و DNS.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Gobuster</h2>
+<p>Brute-forces URIs and DNS.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Gobuster</h3>
+<pre>gobuster dir -u http://target.com -w common.txt -x php,html</pre>`,
+      en:`<h3>Deep Dive: Gobuster</h3>
+<pre>gobuster dir -u http://target.com -w common.txt -x php,html</pre>`
+    }},
+    { id:'burp', title:{ar:'Burp Suite', en:'Burp Suite'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Burp Suite</h2>
+<p>منصة اختبار تطبيقات ويب.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Burp Suite</h2>
+<p>Web app testing platform.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Burp Suite</h3>
+<p>هو أداة لا غنى عنها لاختبار الويب. Repeater يسمح بتعديل الطلبات وإعادة إرسالها.</p>`,
+      en:`<h3>Deep Dive: Burp Suite</h3>
+<p>Essential for web testing. Repeater for modifying requests.</p>`
+    }},
+    { id:'john', title:{ar:'John the Ripper', en:'John the Ripper'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">John</h2>
+<p>كاسر كلمات سر offline.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">John</h2>
+<p>Offline password cracker.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في John</h3>
+<p>يستخدم Dictionary Attack أو Brute-force.</p>`,
+      en:`<h3>Deep Dive: John</h3>
+<p>Dictionary attack or brute-force.</p>`
+    }},
+    { id:'hashcat', title:{ar:'Hashcat', en:'Hashcat'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Hashcat</h2>
+<p>أسرع كاسر hash بـGPU.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Hashcat</h2>
+<p>Fastest GPU hash cracker.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Hashcat</h3>
+<p>يستفيد من كروت الشاشة. يدعم Mask Attack.</p>`,
+      en:`<h3>Deep Dive: Hashcat</h3>
+<p>Uses GPUs. Supports Mask Attack.</p>`
+    }},
+    { id:'aircrack', title:{ar:'Aircrack-ng', en:'Aircrack-ng'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">Aircrack-ng</h2>
+<p>حزمة تحليل Wi-Fi.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Aircrack-ng</h2>
+<p>Wi-Fi analysis suite.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في Aircrack-ng</h3>
+<p>يتطلب وضع Monitor Mode. التقاط الـ Handshake ثم كسره.</p>`,
+      en:`<h3>Deep Dive: Aircrack-ng</h3>
+<p>Requires Monitor Mode. Capture handshake then crack.</p>`
+    }}
+  ]
+},
+{
+  id:'legal', icon:'fa-scale-balanced',
+  title:{ar:'القانون والأخلاقيات', en:'Law & Ethics'},
+  desc:{ar:'الفرق بين الاختراق الأخلاقي والجريمة، قوانين CFAA وGDPR والعقوبات العربية.', en:'Ethical hacking vs crime, CFAA, GDPR, regional laws.'},
+  lessons:[
+    { id:'line', title:{ar:'الخط الفاصل', en:'The Line'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">الخط الفاصل</h2>
+<p>الأداة نفسها، التقنية نفسها. الفرق ليس ما تفعله، بل لمن وبأي إذن.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">The Line</h2>
+<p>Same tool, same technique. The difference is permission.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في القانون</h3>
+<p>في كثير من الدول، مجرد "الوصول" لنظام بدون إذن يعتبر جريمة، حتى لو لم تسرق شيئاً.</p>`,
+      en:`<h3>Deep Dive: Law</h3>
+<p>In many countries, just "accessing" a system without permission is a crime, even without theft.</p>`
+    }},
+    { id:'laws', title:{ar:'أهم القوانين', en:'Key Laws'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">أهم القوانين</h2>
+<p>CFAA, GDPR, CMA.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Key Laws</h2>
+<p>CFAA, GDPR, CMA.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في القوانين</h3>
+<p>GDPR في أوروبا يفرض غرامات تصل لـ 4% من الإيرادات.</p>`,
+      en:`<h3>Deep Dive: Laws</h3>
+<p>GDPR imposes fines up to 4% of revenue.</p>`
+    }},
+    { id:'disclosure', title:{ar:'الإفصاح المسؤول', en:'Responsible Disclosure'}, body:{
+      ar:`<h2 class="text-2xl font-bold text-white mb-4">الإفصاح المسؤول</h2>
+<p>خطوات الإبلاغ عن الثغرة.</p>`,
+      en:`<h2 class="text-2xl font-bold text-white mb-4">Responsible Disclosure</h2>
+<p>Steps to report a vuln.</p>`,
+    },
+    deep:{
+      ar:`<h3>التعمق في الإفصاح</h3>
+<p>لا تنشر الثغرة فوراً. امنح الشركة 90 يوماً للإصلاح.</p>`,
+      en:`<h3>Deep Dive: Disclosure</h3>
+<p>Don't publish immediately. Give 90 days.</p>`
+    }}
+  ]
+}
+];
+
+/* ============ DATA: TOOLS ============ */
+const TOOLS = [
+  { id:'nmap', name:'Nmap', icon:'fa-network-wired', category:{ar:'مسح شبكات', en:'Network Scanning'}, desc:{ar:'ماسح hosts/ports/services/OS.', en:'Host/port/service/OS scanner.'}, cmd:'nmap -sS -sV -p 1-1000 -T4 target.local', use:{ar:'اكتشاف الخدمات المفتوحة على hosts داخل النطاق.', en:'Discover open services on in-scope hosts.'} },
+  { id:'metasploit', name:'Metasploit', icon:'fa-skull', category:{ar:'استغلال', en:'Exploitation'}, desc:{ar:'منصة استغلال modular.', en:'Modular exploitation framework.'}, cmd:'msfconsole', use:{ar:'التحقق من قابلية استغلال CVE داخل نطاق مصرح به.', en:'Verify CVE exploitability within authorized scope.'} },
+  { id:'hydra', name:'Hydra', icon:'fa-key', category:{ar:'كسر مصادقة', en:'Auth Cracking'}, desc:{ar:'brute-force متعدد البروتوكولات.', en:'Multi-protocol brute-force.'}, cmd:'hydra -l admin -P rockyou.txt ssh://target.local', use:{ar:'اختبار قوة كلمات السر على خدمات مصرح بها.', en:'Password strength testing on authorized services.'} },
+  { id:'wireshark', name:'Wireshark', icon:'fa-ethernet', category:{ar:'تحليل packets', en:'Packet Analysis'}, desc:{ar:'محلل بروتوكولات GUI وCLI.', en:'GUI and CLI protocol analyzer.'}, cmd:'tshark -i wlan0 -f "tcp port 80" -w cap.pcap', use:{ar:'تحليل incident response ومراقبة شبكتك.', en:'Incident response analysis and your own network monitoring.'} },
+  { id:'nikto', name:'Nikto', icon:'fa-globe', category:{ar:'مسح ويب', en:'Web Scanning'}, desc:{ar:'ماسح خوادم ويب.', en:'Web server scanner.'}, cmd:'nikto -h http://target.local', use:{ar:'فحص ملفات/إصدارات/رؤوس قديمة داخل نطاق.', en:'Scan for outdated files/versions/headers in scope.'} },
+  { id:'gobuster', name:'Gobuster', icon:'fa-folder-tree', category:{ar:'Directory Buster', en:'Directory Buster'}, desc:{ar:'brute-force URIs وDNS subdomains.', en:'Brute-forces URIs and DNS subdomains.'}, cmd:'gobuster dir -u http://target.local -w common.txt', use:{ar:'اكتشاف endpoints مخفية داخل نطاق.', en:'Discover hidden endpoints in scope.'} },
+  { id:'burp', name:'Burp Suite', icon:'fa-spider', category:{ar:'اختبار ويب', en:'Web App Testing'}, desc:{ar:'Proxy/Repeater/Intruder/Scanner.', en:'Proxy/Repeater/Intruder/Scanner.'}, cmd:'Proxy 127.0.0.1:8080', use:{ar:'اختبار يدوي لـSQLi, XSS, IDOR.', en:'Manual testing for SQLi, XSS, IDOR.'} },
+  { id:'john', name:'John the Ripper', icon:'fa-unlock', category:{ar:'كسر hash', en:'Hash Cracking'}, desc:{ar:'كاسر hash offline متعدد الصيغ.', en:'Offline multi-format hash cracker.'}, cmd:'john --wordlist=rockyou.txt hashes.txt', use:{ar:'تحليل hashes في lab مصرح به فقط.', en:'Hash analysis in authorized lab only.'} },
+  { id:'hashcat', name:'Hashcat', icon:'fa-bolt', category:{ar:'كسر hash بـGPU', en:'GPU Hash Cracking'}, desc:{ar:'أسرع كاسر hash بـGPU.', en:'Fastest GPU hash cracker.'}, cmd:'hashcat -m 1000 -a 0 hashes.txt rockyou.txt', use:{ar:'مثل John لكن أسرع مع GPU.', en:'Like John but faster with GPU.'} },
+  { id:'aircrack', name:'Aircrack-ng', icon:'fa-wifi', category:{ar:'أمن لاسلكي', en:'Wireless Security'}, desc:{ar:'حزمة تحليل Wi-Fi.', en:'Wi-Fi analysis suite.'}, cmd:'airmon-ng start wlan0', use:{ar:'تحليل شبكات Wi-Fi تملكها أو مصرح بها فقط.', en:'Analyze Wi-Fi you own or are authorized for.'} }
+];
+
+/* ============ DATA: LEGAL ============ */
+const LEGAL_BLOCKS = [
+  { icon:'fa-scale-balanced', title:{ar:'ميثاق الاختبار الأخلاقي', en:'Ethical Testing Charter'}, body:{ar:`قبل أي اختبار يجب توفر: إذن كتابي موقّع، نطاق مكتوب، قواعد اشتباك، جهة اتصال للطوارئ.`, en:`Before any test you must have: signed permission, written scope, RoE, emergency contact.`}},
+  { icon:'fa-ban', title:{ar:'ماذا لا تفعل أبدًا بدون إذن صريح', en:'Never Do Without Explicit Permission'}, body:{ar:`مسح أي IP ليس في scope.txt، محاولة كسر كلمات السر، اعتراض traffic، إرسال deauth packets.`, en:`Scanning any IP not in scope.txt, password cracking, intercepting traffic, sending deauth packets.`}},
+  { icon:'fa-file-signature', title:{ar:'الإفصاح المسؤول — الخطوات', en:'Responsible Disclosure — Steps'}, body:{ar:`وثّق الثغرة بـPoC آمن، حدد جهة الاتصال، أبلغ بلغة واضحة، امنح 90 يومًا.`, en:`Document safely, identify contact, report clearly, allow 90 days.`}}
+];
+
+/* ============ DATA: GLOSSARY ============ */
+const GLOSSARY = [
+  { term:'Pentest', ar:'اختبار اختراق منهجي بإذن لقياس أمن النظام.', en:'Authorized systematic penetration test to measure system security.' },
+  { term:'Scope', ar:'النطاق المكتوب المسموح باختباره.', en:'The written permitted test scope.' },
+  { term:'RoE (Rules of Engagement)', ar:'قواعد الاشتباك المتفق عليها قبل الاختبار.', en:'Agreed engagement rules before the test.' },
+  { term:'Recon', ar:'الاستطلاع وجمع المعلومات.', en:'Reconnaissance / information gathering.' },
+  { term:'Exploit', ar:'استغلال ثغرة للوصول أو التأثير.', en:'Exploiting a vulnerability to gain access or impact.' },
+  { term:'Payload', ar:'الشيفرة التي تُنفّذ بعد الاستغلال.', en:'Code executed post-exploitation.' },
+  { term:'C2', ar:'Command & Control — خادم يتحكم فيه المهاجم بالضحية.', en:'Command & Control — attacker-controlled server managing victims.' },
+  { term:'MITM', ar:'Man-in-the-Middle — مهاجم بين ضحية وخادم.', en:'Man-in-the-Middle — attacker between victim and server.' },
+  { term:'XSS', ar:'Cross-Site Scripting — حقن JavaScript في صفحة ضحية.', en:'Cross-Site Scripting — injecting JS into a victim page.' },
+  { term:'SQLi', ar:'SQL Injection — حقن SQL في استعلام.', en:'SQL Injection — injecting SQL into a query.' },
+  { term:'CVE', ar:'معرّف ثغرة معروف علنًا.', en:'Public vulnerability identifier.' },
+  { term:'CVSS', ar:'مقياس شدة الثغرة (0–10).', en:'Vulnerability severity score (0-10).' }
+];
+
+/* ============ RENDER: COURSES ============ */
+function renderCourses(){
+  const d = I18N[LANG];
+  const c = document.getElementById('courses-grid');
+  if (!c) return;
+  c.innerHTML = COURSES.map(course => `
+    <div class="bg-cyber-card border border-blue-900/40 hover:border-cyan-500/50 p-6 rounded-2xl transition-all flex flex-col justify-between space-y-4">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl"><i class="fa-solid ${course.icon}"></i></div>
+          <div>
+            <h3 class="font-bold text-white text-lg">${course.title[LANG]}</h3>
+            <span class="text-xs font-mono text-emerald-400">${course.lessons.length} ${d.lessons_count}</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-sm text-slate-300">${course.desc[LANG]}</p>
+      <div class="pt-2">
+        <button type="button" data-course="${course.id}" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-4 py-2 rounded-xl text-xs transition-all">${d.open} →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCourseDetail(courseId){
+  const course = COURSES.find(c => c.id === courseId);
+  if (!course) return;
+  const d = I18N[LANG];
+  const toc = document.getElementById('toc-list');
+  if (toc) toc.innerHTML = course.lessons.map(l => `<a href="#lesson-${l.id}" class="toc-link">${l.title[LANG]}</a>`).join('');
+  const content = document.getElementById('course-detail-content');
+  if (!content) return;
+
+  content.innerHTML = `
+    <header class="border-b border-blue-900/40 pb-4 mb-2">
+      <div class="flex items-center space-x-3 rtl:space-x-reverse">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl"><i class="fa-solid ${course.icon}"></i></div>
+        <div>
+          <h1 class="text-2xl font-bold text-white">${course.title[LANG]}</h1>
+          <p class="text-xs font-mono text-slate-400 mt-1">${course.desc[LANG]}</p>
+        </div>
+      </div>
+    </header>
+    ${course.lessons.map(l => `
+      <section id="lesson-${l.id}" class="border-b border-blue-900/30 pb-6 last:border-0 mb-8">
+        <div class="reading-content">${l.body[LANG]}</div>
+        ${l.deep ? `
+          <button type="button" class="deep-toggle" id="btn-deep-${l.id}" data-deep="${l.id}">
+            <i class="fa-solid fa-chevron-down"></i> ${d.deep_toggle}
+          </button>
+          <div class="deep-content hidden" id="deep-${l.id}">
+            ${l.deep[LANG]}
+          </div>
+        ` : ''}
+      </section>
+    `).join('')}
+  `;
+
+  content.querySelectorAll('h2,h3').forEach(h => { h.classList.add('scroll-mt-24'); });
+  document.querySelectorAll('.toc-link').forEach(a => {
+    a.onclick = e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior:'smooth' }); };
+  });
+}
+
+function renderTools(q){
+  q = (q || '').toLowerCase();
+  const d = I18N[LANG];
+  const filtered = TOOLS.filter(t => {
+    if (!q) return true;
+    return t.name.toLowerCase().includes(q) || t.desc[LANG].toLowerCase().includes(q) || t.category[LANG].toLowerCase().includes(q);
+  });
+  const grid = document.getElementById('tools-grid');
+  if (!grid) return;
+  if (!filtered.length) { grid.innerHTML = `<p class="col-span-full text-slate-500 text-sm font-mono">${LANG === 'ar' ? 'لا توجد نتائج.' : 'No results.'}</p>`; return; }
+  grid.innerHTML = filtered.map(t => `
+    <div class="bg-cyber-card border border-blue-900/40 p-5 rounded-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400"><i class="fa-solid ${t.icon}"></i></div>
+          <div>
+            <h3 class="font-bold text-white">${t.name}</h3>
+            <span class="text-xs font-mono text-emerald-400">${t.category[LANG]}</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-sm text-slate-300">${t.desc[LANG]}</p>
+      <div class="bg-slate-950 p-3 rounded-lg border border-blue-900/50 font-mono text-xs text-cyan-300 overflow-x-auto">${t.cmd}</div>
+      <p class="text-xs text-slate-400"><i class="fa-solid fa-circle-info text-emerald-400 mr-1"></i>${t.use[LANG]}</p>
+    </div>
+  `).join('');
+}
+
+function renderLegal(){
+  const c = document.getElementById('legal-content');
+  if (!c) return;
+  c.innerHTML = LEGAL_BLOCKS.map(b => `
+    <div class="bg-cyber-card border border-blue-900/40 p-6 rounded-2xl">
+      <h3 class="text-lg font-bold text-white flex items-center space-x-2 rtl:space-x-reverse mb-3"><i class="fa-solid ${b.icon} text-yellow-400"></i><span>${b.title[LANG]}</span></h3>
+      <div class="text-slate-300">${b.body[LANG]}</div>
+    </div>
+  `).join('');
+}
+
+function renderGlossary(q){
+  q = (q || '').toLowerCase();
+  const filtered = GLOSSARY.filter(g => {
+    if (!q) return true;
+    return g.term.toLowerCase().includes(q) || g.ar.toLowerCase().includes(q) || g.en.toLowerCase().includes(q);
+  });
+  const list = document.getElementById('glossary-list');
+  if (!list) return;
+  if (!filtered.length) { list.innerHTML = `<p class="col-span-full text-slate-500 text-sm font-mono">${LANG === 'ar' ? 'لا توجد نتائج.' : 'No results.'}</p>`; return; }
+  list.innerHTML = filtered.map(g => `
+    <div class="bg-cyber-card border border-blue-900/40 p-4 rounded-xl">
+      <h3 class="font-mono text-cyan-400 text-sm font-bold mb-1">${g.term}</h3>
+      <p class="text-sm text-slate-300">${LANG === 'ar' ? g.ar : g.en}</p>
+    </div>
+  `).join('');
+}
+
+/* ============ INIT ============ */
+window.addEventListener('DOMContentLoaded', () => {
+  const toolSearch = document.getElementById('tool-search');
+  if (toolSearch) {
+      toolSearch.addEventListener('input', (e) => renderTools(e.target.value));
+  }
+  const glossSearch = document.getElementById('gloss-search');
+  if (glossSearch) {
+      glossSearch.addEventListener('input', (e) => renderGlossary(e.target.value));
+  }
+
+  applyI18N();
+  if (_get('alpha_lib_focus', '0') === '1') {
+    document.body.classList.add('focus-mode');
+    const ic = document.getElementById('focus-icon');
+    if (ic) ic.className = 'fa-solid fa-eye-slash';
+  }
+  renderCourses();
+  switchView('home');
+});
+</script>
+</body>
+  </html>
